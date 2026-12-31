@@ -59,7 +59,7 @@ jobs:
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
-            <application android:label="مسجل الشاشة" android:icon="@android:drawable/presence_video_online" android:theme="@android:style/Theme.DeviceDefault">
+            <application android:label="مسجل الشاشة" android:icon="@mipmap/ic" android:theme="@android:style/Theme.Material.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
@@ -68,59 +68,134 @@ jobs:
               </activity>
               <activity android:name=".CaptureActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:taskAffinity="" android:excludeFromRecents="true"/>
               <service android:name=".RecordService" android:foregroundServiceType="mediaProjection|microphone"/>
-              <service android:name=".RecTile" android:exported="true" android:label="تسجيل الشاشة" android:icon="@android:drawable/presence_video_online" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+              <service android:name=".RecTile" android:exported="true" android:label="تسجيل الشاشة" android:icon="@drawable/ic_stat" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
                 <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
               </service>
             </application>
           </manifest>
           EOF
+          R=app/src/main/res
+          mkdir -p $R/drawable $R/mipmap-anydpi-v26
+          cat > $R/drawable/ic_bg.xml << 'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+            <gradient android:angle="315" android:startColor="#7C3AED" android:endColor="#F43F5E"/>
+          </shape>
+          EOF
+          cat > $R/drawable/ic_fg.xml << 'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:pathData="M31,42V36Q31,31 36,31H42M66,31H72Q77,31 77,36V42M77,66V72Q77,77 72,77H66M42,77H36Q31,77 31,72V66" android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            <path android:pathData="M54,41a13,13 0,1 0,0.1 0z" android:fillColor="#FFFFFF"/>
+          </vector>
+          EOF
+          cat > $R/drawable/ic_stat.xml << 'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:pathData="M31,42V36Q31,31 36,31H42M66,31H72Q77,31 77,36V42M77,66V72Q77,77 72,77H66M42,77H36Q31,77 31,72V66" android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            <path android:pathData="M54,40a14,14 0,1 0,0.1 0z" android:fillColor="#FFFFFF"/>
+          </vector>
+          EOF
+          cat > $R/mipmap-anydpi-v26/ic.xml << 'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@drawable/ic_bg"/>
+            <foreground android:drawable="@drawable/ic_fg"/>
+          </adaptive-icon>
+          EOF
           cat > $P/MainActivity.java << 'EOF'
           package com.me.rec;
           import android.app.*;
           import android.content.*;
-          import android.graphics.drawable.Icon;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.*;
           import android.os.*;
-          import android.view.Gravity;
+          import android.view.*;
           import android.widget.*;
 
           public class MainActivity extends Activity {
+              TextView record, status;
+              final Handler h = new Handler(Looper.getMainLooper());
+              final Runnable tick = new Runnable() {
+                  @Override public void run() {
+                      boolean on = RecordService.running;
+                      record.setText(on ? "■" : "●");
+                      long t = on ? (SystemClock.elapsedRealtime() - RecordService.since) / 1000 : 0;
+                      status.setText(on ? String.format("جارٍ التسجيل  %02d:%02d", t / 60, t % 60) : "اضغط لبدء التسجيل");
+                      h.postDelayed(this, 500);
+                  }
+              };
+
               @Override protected void onCreate(Bundle b) {
                   super.onCreate(b);
                   LinearLayout l = new LinearLayout(this);
                   l.setOrientation(LinearLayout.VERTICAL);
-                  l.setGravity(Gravity.CENTER);
-                  l.setPadding(60, 60, 60, 60);
-                  SharedPreferences p = getSharedPreferences("s", MODE_PRIVATE);
-                  CheckBox mic = new CheckBox(this);
-                  mic.setText("تسجيل صوت الميكروفون");
-                  mic.setChecked(p.getBoolean("mic", false));
-                  CheckBox inner = new CheckBox(this);
-                  inner.setText("تسجيل الصوت الداخلي");
-                  inner.setChecked(p.getBoolean("inner", true));
-                  inner.setOnCheckedChangeListener((v, on) -> p.edit().putBoolean("inner", on).apply());
-                  l.addView(inner);
-                  mic.setOnCheckedChangeListener((v, on) -> p.edit().putBoolean("mic", on).apply());
-                  l.addView(mic);
-                  add(l, "بدء / إيقاف التسجيل", () -> {
+                  l.setGravity(Gravity.CENTER_HORIZONTAL);
+                  l.setPadding(dp(24), dp(40), dp(24), dp(24));
+                  l.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+                  l.addView(text("مسجل الشاشة", 30, 0xFFFFFFFF));
+                  l.addView(text("دقة كاملة · حتى 90 إطاراً", 14, 0xFF9CA3AF));
+
+                  record = text("●", 56, 0xFFFFFFFF);
+                  GradientDrawable circle = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF7C3AED, 0xFFF43F5E});
+                  circle.setShape(GradientDrawable.OVAL);
+                  circle.setStroke(dp(8), 0x33FFFFFF);
+                  record.setBackground(circle);
+                  record.setElevation(dp(12));
+                  record.setOnClickListener(v -> {
                       if (RecordService.running) startService(new Intent(this, RecordService.class).setAction("stop"));
                       else startActivity(new Intent(this, CaptureActivity.class));
                   });
-                  if (Build.VERSION.SDK_INT >= 33) add(l, "إضافة المختصر إلى اللوحة", () ->
-                      getSystemService(StatusBarManager.class).requestAddTileService(
+                  add(l, record, dp(170), dp(170), 40);
+                  status = text("", 16, 0xFFE5E7EB);
+                  add(l, status, -1, -2, 16);
+
+                  toggle(l, "الصوت الداخلي", "inner", true, 36);
+                  toggle(l, "صوت الميكروفون", "mic", false, 12);
+
+                  if (Build.VERSION.SDK_INT >= 33) {
+                      TextView tile = text("＋ إضافة المختصر إلى اللوحة", 15, 0xFFC4B5FD);
+                      tile.setBackground(card(0x227C3AED));
+                      tile.setOnClickListener(v -> getSystemService(StatusBarManager.class).requestAddTileService(
                           new ComponentName(this, RecTile.class), "تسجيل الشاشة",
-                          Icon.createWithResource(this, android.R.drawable.presence_video_online),
-                          getMainExecutor(), r -> {}));
-                  TextView t = new TextView(this);
-                  t.setText("تُحفظ المقاطع في: Movies/ScreenRecorder");
-                  t.setGravity(Gravity.CENTER);
-                  l.addView(t);
-                  setContentView(l);
+                          Icon.createWithResource(this, R.drawable.ic_stat), getMainExecutor(), r -> {}));
+                      add(l, tile, -1, dp(56), 24);
+                  }
+                  add(l, text("تُحفظ المقاطع في Movies/ScreenRecorder", 12, 0xFF6B7280), -1, -2, 20);
+
+                  ScrollView sv = new ScrollView(this);
+                  sv.setBackgroundColor(0xFF0F0F17);
+                  sv.setFitsSystemWindows(true);
+                  sv.addView(l);
+                  setContentView(sv);
               }
-              void add(LinearLayout l, String text, Runnable r) {
-                  Button b = new Button(this);
-                  b.setText(text);
-                  b.setOnClickListener(v -> r.run());
-                  l.addView(b);
+              @Override protected void onResume() { super.onResume(); h.post(tick); }
+              @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
+
+              int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
+              TextView text(String s, int size, int color) {
+                  TextView t = new TextView(this);
+                  t.setText(s); t.setTextSize(size); t.setTextColor(color);
+                  t.setGravity(Gravity.CENTER);
+                  if (size >= 30) t.setTypeface(Typeface.DEFAULT_BOLD);
+                  return t;
+              }
+              GradientDrawable card(int color) {
+                  GradientDrawable g = new GradientDrawable();
+                  g.setColor(color); g.setCornerRadius(dp(20));
+                  return g;
+              }
+              void add(LinearLayout l, View v, int w, int height, int top) {
+                  LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, height);
+                  p.topMargin = dp(top);
+                  l.addView(v, p);
+              }
+              void toggle(LinearLayout l, String label, String key, boolean def, int top) {
+                  SharedPreferences p = getSharedPreferences("s", MODE_PRIVATE);
+                  Switch s = new Switch(this);
+                  s.setText(label); s.setTextSize(17); s.setTextColor(0xFFFFFFFF);
+                  s.setPadding(dp(20), 0, dp(20), 0);
+                  s.setBackground(card(0xFF1C1C28));
+                  s.setChecked(p.getBoolean(key, def));
+                  s.setOnCheckedChangeListener((v, on) -> p.edit().putBoolean(key, on).apply());
+                  add(l, s, -1, dp(64), top);
               }
           }
           EOF
@@ -171,7 +246,7 @@ jobs:
 
           class Recorder {
               static final int RATE = 44100;
-              final MediaMuxer mux; final MediaCodec video; MediaCodec audio;
+              final MediaMuxer mux; MediaCodec video; MediaCodec audio;
               final Surface surface; AudioRecord inner, mic;
               volatile boolean stopping; boolean started, wrote; int tracks;
               Thread vt, at;
@@ -180,13 +255,22 @@ jobs:
                   mux = new MediaMuxer(fd, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
                   MediaFormat v = MediaFormat.createVideoFormat("video/avc", w, h);
                   v.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
-                  v.setInteger(MediaFormat.KEY_BIT_RATE, 12_000_000);
-                  v.setInteger(MediaFormat.KEY_FRAME_RATE, 30);
+                  v.setInteger(MediaFormat.KEY_BIT_RATE, 24_000_000);
+                  v.setInteger(MediaFormat.KEY_FRAME_RATE, 90);
                   v.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1);
                   v.setLong(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 100_000);
                   video = MediaCodec.createEncoderByType("video/avc");
-                  video.configure(v, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+                  try {
+                      video.configure(v, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+                  } catch (Exception e) {
+                      video.release();
+                      video = MediaCodec.createEncoderByType("video/avc");
+                      v.setInteger(MediaFormat.KEY_FRAME_RATE, 60);
+                      video.configure(v, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+                  }
                   surface = video.createInputSurface();
+                  if (android.os.Build.VERSION.SDK_INT >= 30)
+                      surface.setFrameRate(90, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT);
                   if (useInner) inner = new AudioRecord.Builder()
                       .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                           .setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_IN_STEREO).build())
@@ -315,7 +399,7 @@ jobs:
           import android.widget.Toast;
 
           public class RecordService extends Service {
-              static boolean running;
+              static boolean running; static long since;
               MediaProjection proj; VirtualDisplay display; Recorder rec;
               ParcelFileDescriptor file; Uri uri;
 
@@ -330,7 +414,7 @@ jobs:
                   PendingIntent stop = PendingIntent.getService(this, 0,
                       new Intent(this, RecordService.class).setAction("stop"), PendingIntent.FLAG_IMMUTABLE);
                   Notification n = new Notification.Builder(this, "r")
-                      .setSmallIcon(android.R.drawable.presence_video_online)
+                      .setSmallIcon(R.drawable.ic_stat)
                       .setContentTitle("جارٍ تسجيل الشاشة").setContentText("اضغط للإيقاف")
                       .setContentIntent(stop).setOngoing(true).build();
                   int type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
@@ -358,7 +442,7 @@ jobs:
                       display = proj.createVirtualDisplay("rec", w, h, m.densityDpi,
                           DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, rec.surface, null, null);
                       rec.start();
-                      running = true;
+                      running = true; since = SystemClock.elapsedRealtime();
                       refreshTile();
                   } catch (Exception e) {
                       Toast.makeText(this, "تعذر التسجيل: " + e.getMessage(), Toast.LENGTH_LONG).show();
