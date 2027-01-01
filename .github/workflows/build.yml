@@ -56,6 +56,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.RECORD_AUDIO"/>
             <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+            <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
@@ -265,4 +266,591 @@ jobs:
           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
-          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
+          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
+          EOF
+          cat > $R/drawable/ic_fg.xml << 'EOF'
+          <inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/logo" android:inset="11dp"/>
+          EOF
+          cat > $R/drawable/ic_stat.xml << 'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:pathData="M31,42V36Q31,31 36,31H42M66,31H72Q77,31 77,36V42M77,66V72Q77,77 72,77H66M42,77H36Q31,77 31,72V66" android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+            <path android:pathData="M54,40a14,14 0,1 0,0.1 0z" android:fillColor="#FFFFFF"/>
+          </vector>
+          EOF
+          cat > $R/mipmap-anydpi-v26/ic.xml << 'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@drawable/ic_bg"/>
+            <foreground android:drawable="@drawable/ic_fg"/>
+          </adaptive-icon>
+          EOF
+          cat > $P/MainActivity.java << 'EOF'
+          package com.me.rec;
+          import android.app.*;
+          import android.content.*;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.*;
+          import android.os.*;
+          import android.view.*;
+          import android.widget.*;
+
+          public class MainActivity extends Activity {
+              TextView record, status;
+              final Handler h = new Handler(Looper.getMainLooper());
+              final Runnable tick = new Runnable() {
+                  @Override public void run() {
+                      boolean on = RecordService.running;
+                      record.setText(on ? "■" : "●");
+                      long t = on ? (SystemClock.elapsedRealtime() - RecordService.since) / 1000 : 0;
+                      status.setText(on ? String.format("جارٍ التسجيل  %02d:%02d", t / 60, t % 60) : "اضغط لبدء التسجيل");
+                      h.postDelayed(this, 500);
+                  }
+              };
+
+              @Override protected void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  LinearLayout l = new LinearLayout(this);
+                  l.setOrientation(LinearLayout.VERTICAL);
+                  l.setGravity(Gravity.CENTER_HORIZONTAL);
+                  l.setPadding(dp(24), dp(40), dp(24), dp(24));
+                  l.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+                  l.addView(text("مسجل الشاشة", 30, 0xFFFFFFFF));
+                  l.addView(text("دقة كاملة · حتى 90 إطاراً", 14, 0xFF9CA3AF));
+
+                  record = text("●", 56, 0xFFFFFFFF);
+                  GradientDrawable circle = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF7C3AED, 0xFFF43F5E});
+                  circle.setShape(GradientDrawable.OVAL);
+                  circle.setStroke(dp(8), 0x33FFFFFF);
+                  record.setBackground(circle);
+                  record.setElevation(dp(12));
+                  record.setOnClickListener(v -> {
+                      if (RecordService.running) startService(new Intent(this, RecordService.class).setAction("stop"));
+                      else startActivity(new Intent(this, CaptureActivity.class));
+                  });
+                  add(l, record, dp(170), dp(170), 40);
+                  status = text("", 16, 0xFFE5E7EB);
+                  add(l, status, -1, -2, 16);
+
+                  toggle(l, "الصوت الداخلي", "inner", true, 36);
+                  toggle(l, "صوت الميكروفون", "mic", false, 12);
+
+                  if (Build.VERSION.SDK_INT >= 33) {
+                      TextView tile = text("＋ إضافة المختصر إلى اللوحة", 15, 0xFFC4B5FD);
+                      tile.setBackground(card(0x227C3AED));
+                      tile.setOnClickListener(v -> getSystemService(StatusBarManager.class).requestAddTileService(
+                          new ComponentName(this, RecTile.class), "تسجيل الشاشة",
+                          Icon.createWithResource(this, R.drawable.ic_stat), getMainExecutor(), r -> {}));
+                      add(l, tile, -1, dp(56), 24);
+                  }
+                  add(l, text("تُحفظ المقاطع في Movies/ScreenRecorder", 12, 0xFF6B7280), -1, -2, 20);
+
+                  ScrollView sv = new ScrollView(this);
+                  sv.setBackgroundColor(0xFF0F0F17);
+                  sv.setFitsSystemWindows(true);
+                  sv.addView(l);
+                  setContentView(sv);
+              }
+              @Override protected void onResume() { super.onResume(); h.post(tick); }
+              @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
+
+              int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
+              TextView text(String s, int size, int color) {
+                  TextView t = new TextView(this);
+                  t.setText(s); t.setTextSize(size); t.setTextColor(color);
+                  t.setGravity(Gravity.CENTER);
+                  if (size >= 30) t.setTypeface(Typeface.DEFAULT_BOLD);
+                  return t;
+              }
+              GradientDrawable card(int color) {
+                  GradientDrawable g = new GradientDrawable();
+                  g.setColor(color); g.setCornerRadius(dp(20));
+                  return g;
+              }
+              void add(LinearLayout l, View v, int w, int height, int top) {
+                  LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, height);
+                  p.topMargin = dp(top);
+                  l.addView(v, p);
+              }
+              void toggle(LinearLayout l, String label, String key, boolean def, int top) {
+                  SharedPreferences p = getSharedPreferences("s", MODE_PRIVATE);
+                  Switch s = new Switch(this);
+                  s.setText(label); s.setTextSize(17); s.setTextColor(0xFFFFFFFF);
+                  s.setPadding(dp(20), 0, dp(20), 0);
+                  s.setBackground(card(0xFF1C1C28));
+                  s.setChecked(p.getBoolean(key, def));
+                  s.setOnCheckedChangeListener((v, on) -> p.edit().putBoolean(key, on).apply());
+                  add(l, s, -1, dp(64), top);
+              }
+          }
+          EOF
+          cat > $P/CaptureActivity.java << 'EOF'
+          package com.me.rec;
+          import android.Manifest;
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.media.projection.*;
+          import android.os.*;
+          import java.util.*;
+
+          public class CaptureActivity extends Activity {
+              boolean wantMic() { return getSharedPreferences("s", MODE_PRIVATE).getBoolean("mic", false); }
+              boolean wantInner() { return getSharedPreferences("s", MODE_PRIVATE).getBoolean("inner", true); }
+              boolean has(String p) { return checkSelfPermission(p) == 0; }
+              @Override protected void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  if (b != null) return;
+                  List<String> need = new ArrayList<>();
+                  if ((wantMic() || wantInner()) && !has(Manifest.permission.RECORD_AUDIO)) need.add(Manifest.permission.RECORD_AUDIO);
+                  if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) need.add(Manifest.permission.POST_NOTIFICATIONS);
+                  if (need.isEmpty()) ask(); else requestPermissions(need.toArray(new String[0]), 1);
+              }
+              @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { ask(); }
+              void ask() {
+                  MediaProjectionManager m = getSystemService(MediaProjectionManager.class);
+                  startActivityForResult(Build.VERSION.SDK_INT >= 34
+                      ? m.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+                      : m.createScreenCaptureIntent(), 2);
+              }
+              @Override protected void onActivityResult(int req, int res, Intent data) {
+                  if (res == RESULT_OK) startForegroundService(new Intent(this, RecordService.class)
+                      .putExtra("code", res).putExtra("data", data)
+                      .putExtra("inner", wantInner() && has(Manifest.permission.RECORD_AUDIO))
+                      .putExtra("mic", wantMic() && has(Manifest.permission.RECORD_AUDIO)));
+                  finish();
+              }
+          }
+          EOF
+          cat > $P/Recorder.java << 'EOF'
+          package com.me.rec;
+          import android.media.*;
+          import android.media.projection.MediaProjection;
+          import android.view.Surface;
+          import java.io.FileDescriptor;
+          import java.nio.*;
+
+          class Recorder {
+              static final int RATE = 44100;
+              final MediaMuxer mux; MediaCodec video; MediaCodec audio;
+              final Surface surface; AudioRecord inner, mic;
+              volatile boolean stopping; boolean started, wrote; int tracks;
+              Thread vt, at;
+
+              Recorder(FileDescriptor fd, int w, int h, MediaProjection proj, boolean useInner, boolean useMic) throws Exception {
+                  mux = new MediaMuxer(fd, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
+                  MediaFormat v = MediaFormat.createVideoFormat("video/avc", w, h);
+                  v.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
+                  v.setInteger(MediaFormat.KEY_BIT_RATE, 24_000_000);
+                  v.setInteger(MediaFormat.KEY_FRAME_RATE, 90);
+                  v.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1);
+                  v.setLong(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 100_000);
+                  video = MediaCodec.createEncoderByType("video/avc");
+                  try {
+                      video.configure(v, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+                  } catch (Exception e) {
+                      video.release();
+                      video = MediaCodec.createEncoderByType("video/avc");
+                      v.setInteger(MediaFormat.KEY_FRAME_RATE, 60);
+                      video.configure(v, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+                  }
+                  surface = video.createInputSurface();
+                  if (android.os.Build.VERSION.SDK_INT >= 30)
+                      surface.setFrameRate(90, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT);
+                  if (useInner) inner = new AudioRecord.Builder()
+                      .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                          .setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_IN_STEREO).build())
+                      .setBufferSizeInBytes(65536)
+                      .setAudioPlaybackCaptureConfig(new AudioPlaybackCaptureConfiguration.Builder(proj)
+                          .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
+                          .addMatchingUsage(AudioAttributes.USAGE_GAME)
+                          .addMatchingUsage(AudioAttributes.USAGE_UNKNOWN).build())
+                      .build();
+                  if (useMic) mic = new AudioRecord(MediaRecorder.AudioSource.MIC, RATE,
+                      AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, 32768);
+                  if (useInner || useMic) {
+                      MediaFormat a = MediaFormat.createAudioFormat("audio/mp4a-latm", RATE, 2);
+                      a.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC);
+                      a.setInteger(MediaFormat.KEY_BIT_RATE, 192000);
+                      a.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 8192);
+                      audio = MediaCodec.createEncoderByType("audio/mp4a-latm");
+                      audio.configure(a, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+                  }
+              }
+
+              void start() {
+                  video.start();
+                  vt = new Thread(() -> {
+                      MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+                      int[] track = {-1};
+                      boolean ended = false;
+                      while (true) {
+                          if (stopping && !ended) { video.signalEndOfInputStream(); ended = true; }
+                          if (drain(video, track, info, 10000)) break;
+                      }
+                  });
+                  vt.start();
+                  if (audio == null) return;
+                  audio.start();
+                  if (inner != null) inner.startRecording();
+                  if (mic != null) mic.startRecording();
+                  at = new Thread(() -> {
+                      MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+                      int[] track = {-1};
+                      short[] s = new short[2048], m = new short[1024];
+                      long base = System.nanoTime() / 1000, frames = 0;
+                      while (!stopping) {
+                          int n = 2048;
+                          if (inner != null) n = inner.read(s, 0, 2048);
+                          if (mic != null) {
+                              int k = mic.read(m, 0, inner != null ? n / 2 : 1024);
+                              if (inner == null) n = k * 2;
+                              for (int i = 0; i < k; i++)
+                                  for (int c = 0; c < 2; c++) {
+                                      int x = m[i] + (inner != null ? s[i * 2 + c] : 0);
+                                      s[i * 2 + c] = (short) Math.max(-32768, Math.min(32767, x));
+                                  }
+                          }
+                          if (n <= 0) break;
+                          int in = audio.dequeueInputBuffer(10000);
+                          if (in >= 0) {
+                              ByteBuffer b = audio.getInputBuffer(in);
+                              b.clear();
+                              b.order(ByteOrder.nativeOrder()).asShortBuffer().put(s, 0, n);
+                              audio.queueInputBuffer(in, 0, n * 2, base + frames * 1000000 / RATE, 0);
+                          }
+                          frames += n / 2;
+                          drain(audio, track, info, 0);
+                      }
+                  });
+                  at.start();
+              }
+
+              boolean drain(MediaCodec c, int[] track, MediaCodec.BufferInfo info, long wait) {
+                  while (true) {
+                      int i = c.dequeueOutputBuffer(info, wait);
+                      if (i == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                          synchronized (mux) {
+                              track[0] = mux.addTrack(c.getOutputFormat());
+                              if (++tracks == (audio == null ? 1 : 2)) { mux.start(); started = true; }
+                          }
+                          continue;
+                      }
+                      if (i < 0) return false;
+                      if (info.size > 0 && (info.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                          synchronized (mux) {
+                              try { while (!started && !stopping) mux.wait(20); } catch (InterruptedException e) {}
+                              if (started) {
+                                  mux.writeSampleData(track[0], c.getOutputBuffer(i), info);
+                                  if (c == video) wrote = true;
+                              }
+                          }
+                      }
+                      c.releaseOutputBuffer(i, false);
+                      if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) return true;
+                  }
+              }
+
+              boolean stop() {
+                  stopping = true;
+                  boolean ok = false;
+                  try {
+                      if (at != null) at.join(3000);
+                      if (vt != null) vt.join(3000);
+                      if (started) { mux.stop(); ok = wrote; }
+                  } catch (Exception e) {}
+                  if (inner != null) inner.release();
+                  if (mic != null) mic.release();
+                  if (audio != null) audio.release();
+                  video.release();
+                  surface.release();
+                  try { mux.release(); } catch (Exception e) {}
+                  return ok;
+              }
+          }
+          EOF
+          cat > $P/RecordService.java << 'EOF'
+          package com.me.rec;
+          import android.app.*;
+          import android.content.*;
+          import android.content.pm.ServiceInfo;
+          import android.hardware.display.*;
+          import android.media.projection.*;
+          import android.net.Uri;
+          import android.os.*;
+          import android.provider.MediaStore;
+          import android.service.quicksettings.TileService;
+          import android.util.DisplayMetrics;
+          import android.view.WindowManager;
+          import android.widget.Toast;
+
+          public class RecordService extends Service {
+              static boolean running; static long since;
+              MediaProjection proj; VirtualDisplay display; Recorder rec;
+              ParcelFileDescriptor file; Uri uri;
+
+              @Override public IBinder onBind(Intent i) { return null; }
+
+              @Override public int onStartCommand(Intent i, int f, int id) {
+                  if (i == null || "stop".equals(i.getAction())) { stopRec(); return START_NOT_STICKY; }
+                  if (running) return START_NOT_STICKY;
+                  boolean mic = i.getBooleanExtra("mic", false);
+                  getSystemService(NotificationManager.class).createNotificationChannel(
+                      new NotificationChannel("r", "التسجيل", NotificationManager.IMPORTANCE_LOW));
+                  PendingIntent stop = PendingIntent.getService(this, 0,
+                      new Intent(this, RecordService.class).setAction("stop"), PendingIntent.FLAG_IMMUTABLE);
+                  Notification n = new Notification.Builder(this, "r")
+                      .setSmallIcon(R.drawable.ic_stat)
+                      .setContentTitle("جارٍ تسجيل الشاشة").setWhen(System.currentTimeMillis()).setShowWhen(true).setUsesChronometer(true)
+                      .addAction(new Notification.Action.Builder(null, "إيقاف", stop).build())
+                      .setContentIntent(PendingIntent.getActivity(this, 1,
+                          new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE))
+                      .setOngoing(true).build();
+                  n.extras.putBoolean("android.requestPromotedOngoing", true);
+                  n.extras.putBoolean("android.ongoingActivityNoti.automation", true);
+                  int type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
+                  if (mic && Build.VERSION.SDK_INT >= 30) type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+                  try {
+                      startForeground(1, n, type);
+                      proj = getSystemService(MediaProjectionManager.class)
+                          .getMediaProjection(i.getIntExtra("code", 0), (Intent) i.getParcelableExtra("data"));
+                      proj.registerCallback(new MediaProjection.Callback() {
+                          @Override public void onStop() { stopRec(); }
+                      }, new Handler(Looper.getMainLooper()));
+                      DisplayMetrics m = new DisplayMetrics();
+                      getSystemService(WindowManager.class).getDefaultDisplay().getRealMetrics(m);
+                      int w = m.widthPixels & ~1, h = m.heightPixels & ~1;
+
+                      ContentValues v = new ContentValues();
+                      v.put(MediaStore.Video.Media.DISPLAY_NAME, "rec_" + System.currentTimeMillis() + ".mp4");
+                      v.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
+                      v.put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/ScreenRecorder");
+                      v.put(MediaStore.Video.Media.IS_PENDING, 1);
+                      uri = getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);
+                      file = getContentResolver().openFileDescriptor(uri, "rw");
+
+                      rec = new Recorder(file.getFileDescriptor(), w, h, proj, i.getBooleanExtra("inner", false), mic);
+                      display = proj.createVirtualDisplay("rec", w, h, m.densityDpi,
+                          DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, rec.surface, null, null);
+                      rec.start();
+                      running = true; since = SystemClock.elapsedRealtime();
+                      refreshTile();
+                  } catch (Exception e) {
+                      Toast.makeText(this, "تعذر التسجيل: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                      stopRec();
+                  }
+                  return START_NOT_STICKY;
+              }
+
+              void stopRec() {
+                  boolean saved = false;
+                  if (rec != null) { saved = rec.stop(); rec = null; }
+                  running = false;
+                  if (display != null) { display.release(); display = null; }
+                  if (proj != null) { MediaProjection p = proj; proj = null; p.stop(); }
+                  try { if (file != null) file.close(); } catch (Exception e) {}
+                  file = null;
+                  if (uri != null) {
+                      if (saved) {
+                          ContentValues v = new ContentValues();
+                          v.put(MediaStore.Video.Media.IS_PENDING, 0);
+                          getContentResolver().update(uri, v, null, null);
+                          Toast.makeText(this, "تم حفظ المقطع", Toast.LENGTH_SHORT).show();
+                      } else getContentResolver().delete(uri, null, null);
+                      uri = null;
+                  }
+                  refreshTile();
+                  stopForeground(true);
+                  stopSelf();
+              }
+
+              void refreshTile() { TileService.requestListeningState(this, new ComponentName(this, RecTile.class)); }
+
+              @Override public void onDestroy() { if (rec != null) stopRec(); super.onDestroy(); }
+          }
+          EOF
+          cat > $P/RecTile.java << 'EOF'
+          package com.me.rec;
+          import android.app.PendingIntent;
+          import android.content.Intent;
+          import android.os.Build;
+          import android.service.quicksettings.*;
+
+          public class RecTile extends TileService {
+              @Override public void onStartListening() { show(RecordService.running); }
+              void show(boolean on) {
+                  Tile t = getQsTile();
+                  if (t == null) return;
+                  t.setState(on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
+                  t.updateTile();
+              }
+              @Override public void onClick() {
+                  if (RecordService.running) {
+                      startService(new Intent(this, RecordService.class).setAction("stop"));
+                      show(false);
+                      return;
+                  }
+                  Intent i = new Intent(this, CaptureActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                  if (Build.VERSION.SDK_INT >= 34)
+                      startActivityAndCollapse(PendingIntent.getActivity(this, 0, i, PendingIntent.FLAG_IMMUTABLE));
+                  else startActivityAndCollapse(i);
+              }
+          }
+          EOF
+      - run: gradle :app:assembleDebug
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ScreenRecorder.apk
+          gh release create "v$GITHUB_RUN_NUMBER" ScreenRecorder.apk --title "Screen Recorder $GITHUB_RUN_NUMBER" --notes "APK"
